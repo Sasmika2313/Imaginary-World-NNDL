@@ -1,0 +1,143 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0c10;
+    color: #c5c6c7;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    background: #1f2833;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.main-flex {
+    display: flex;
+    gap: 20px;
+}
+
+/* Left column: sliders + feedback */
+.left-column {
+    flex: 1;
+    background: #0b0c10;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.sliders label {
+    display: block;
+    margin-top: 10px;
+}
+
+input[type=range], input[type=text] {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #45a29e;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #66fcf1;
+}
+
+.feedback {
+    margin-top: 15px;
+    padding: 10px;
+    background: #1f2833;
+    border-radius: 8px;
+}
+
+.presets button {
+    margin: 5px 0;
+}
+
+/* Right column: results + chart + aliens + chatbot */
+.right-column {
+    flex: 2;
+    background: #0b0c10;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.results {
+    margin-bottom: 20px;
+}
+
+.alien-container {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.alien {
+    margin: 5px;
+}
+
+.chatbot input[type=text] {
+    width: 70%;
+}
+
+.chatbot button {
+    width: 25%;
+    margin-left: 5px;
+}
+
+.events-log, .leaderboard {
+    margin-top: 15px;
+}
+
+.random-generator {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.habitability-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 10px auto;
+    border: 2px solid #c5c6c7;
+    transition: background 0.5s ease;
+}
+
+.habitability-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin: 10px auto;
+    border: 2px solid #c5c6c7;
+    transition: background 0.5s ease, transform 0.5s ease;
+}
+
+.leaderboard {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #c5c6c7;
+    border-radius: 8px;
+    background: #1f1f1f;
+    color: #fff;
+}
+.leaderboard ul {
+    list-style: none;
+    padding-left: 0;
+}
+.leaderboard li {
+    margin: 5px 0;
+}

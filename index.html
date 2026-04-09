@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alien Planet Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Alien Planet Simulator</h1>
+    <div class="main-flex">
+        <!-- Left column: sliders + presets + feedback -->
+        <div class="left-column">
+            <div class="sliders">
+                <label>Gravity: <span id="gravityVal">1</span>x</label>
+                <input type="range" id="gravity" min="0" max="2" step="0.1" value="1">
+
+                <label>Temperature: <span id="tempVal">20</span>°C</label>
+                <input type="range" id="temperature" min="-50" max="100" step="1" value="20">
+
+                <label>Light: <span id="lightVal">50</span></label>
+                <input type="range" id="light" min="0" max="100" step="1" value="50">
+
+                <label>Water: <span id="waterVal">50</span></label>
+                <input type="range" id="water" min="0" max="100" step="1" value="50">
+
+                <label>Randomness: <span id="randomVal">50</span></label>
+                <input type="range" id="randomness" min="0" max="100" step="1" value="50">
+
+                <button id="simulateBtn">Simulate Planet</button>
+            </div>
+
+            <div class="presets">
+                <h3>Presets</h3>
+                <!-- Known planets -->
+                <button class="preset" data-gravity="1" data-temp="20" data-light="50" data-water="70" data-random="30">Earth</button>
+                <button class="preset" data-gravity="0.38" data-temp="-63" data-light="40" data-water="5" data-random="50">Mars</button>
+                <button class="preset" data-gravity="0.9" data-temp="460" data-light="100" data-water="0" data-random="80">Venus</button>
+                <button class="preset" data-gravity="0.17" data-temp="-20" data-light="30" data-water="0" data-random="90">Moon</button>
+
+                <!-- New alien planets -->
+                <button class="preset" data-gravity="1.2" data-temp="15" data-light="55" data-water="60" data-random="40">Zyphora</button>
+                <button class="preset" data-gravity="0.8" data-temp="-5" data-light="70" data-water="30" data-random="60">Qorax</button>
+                <button class="preset" data-gravity="1.0" data-temp="25" data-light="45" data-water="50" data-random="20">Veltron</button>
+            </div>
+
+            <div id="feedback" class="feedback"></div>
+        </div>
+
+        <!-- Right column: chart, aliens, results, chatbot -->
+        <div class="right-column" id="planetRightColumn">
+            <div class="results">
+                <h2>Results</h2>
+                <p>Habitability: <span id="habitability">-</span></p>
+                <p>Life Density: <span id="lifeDensity">-</span></p>
+
+                <!-- Small habitability circle -->
+                <div id="habitabilityCircle" class="habitability-circle"></div>
+
+                <!-- Aliens container -->
+                <div id="alienContainer" class="alien-container"></div>
+
+                <!-- Chart -->
+                <canvas id="lifeChart" width="700" height="400"></canvas>
+            </div>
+
+            <div class="chatbot">
+                <h2>Ask About Lifeforms</h2>
+                <input type="text" id="chatInput" placeholder="Ask about gravity, temperature, etc.">
+                <button id="chatBtn">Ask</button>
+                <p id="chatResponse"></p>
+            </div>
+
+            <div class="events-log">
+                <h3>Event Log</h3>
+                <ul id="eventList"></ul>
+            </div>
+
+            <div class="leaderboard">
+                <h3>Survival Leaderboard</h3>
+                <ul id="leaderboardList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="random-generator">
+        <button id="randomPlanetBtn">Generate Random Planet</button>
+        <button id="simulateGenerationsBtn">Simulate Generations</button>
+    </div>
+
+    <!-- Sounds -->
+    <audio id="alertSound" src="alert.mp3"></audio>
+    <audio id="successSound" src="success.mp3"></audio>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
